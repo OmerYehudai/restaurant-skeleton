@@ -1,0 +1,833 @@
+
+/* =========================================
+   GENERAL SETTINGS
+   Basic settings shared by the entire website
+========================================= */
+
+/* Makes width and height calculations easier */
+* {
+    box-sizing: border-box;
+}
+
+/* Smooth scrolling when clicking navigation links */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Remove default browser spacing */
+body {
+    margin: 0;
+    font-family: 'Heebo', sans-serif;
+    background-color: black;
+}
+
+
+/* =========================================
+   NAVIGATION BUTTON
+   Controls the fixed menu button in the top-right corner
+========================================= */
+
+.menu-button {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+
+    width: 80px;
+    height: 80px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+}
+
+/* Makes the logo fill the menu button */
+.menu-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   NAVIGATION MENU
+   Controls the appearance of the dropdown menu
+========================================= */
+
+/* Menu is hidden by default */
+.menu-content {
+    display: none;
+
+    position: fixed;
+    top: 100px;
+    right: 10px;
+    z-index: 999;
+
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Style for individual navigation links */
+.menu-content a {
+    display: block;
+    padding: 10px;
+
+    text-decoration: none;
+    color: black;
+}
+
+/* JavaScript adds this class to show the menu */
+.menu-content.active {
+    display: block;
+}
+
+
+/* =========================================
+   HOME SECTION
+   Main landing area with background image and text
+========================================= */
+
+.home {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+
+    height: 100vh;
+    padding: 100px 20px 20px;
+
+    text-align: center;
+    color: white;
+
+    /* Dark overlay makes the text easier to read */
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("images/restaurant-bg.jpg");
+
+    /* Make the background cover the entire section */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Main restaurant heading */
+.home-title {
+    font-family: 'Frank Ruhl Libre', serif;
+    font-size: 4rem;
+    margin-top: 0;
+
+    /* Adds a black outline around the letters */
+    -webkit-text-stroke: 1px black;
+}
+
+/* Restaurant description */
+.home-description {
+    font-size: 1.3rem;
+}
+
+
+/* =========================================
+   HOME BUTTONS
+   Controls the Waze and Call buttons
+========================================= */
+
+.home-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    /* Space between the description and buttons */
+    margin-top: 30px;
+}
+
+/* Shared style for both buttons */
+.home-buttons button {
+    padding: 15px 40px;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Waze button appearance */
+.waze-button {
+    background-color: #33ccff;
+    color: black;
+}
+
+/* Call button appearance */
+.call-button {
+    background-color: #28a745;
+    color: white;
+}
+
+
+/* =========================================
+   SECTION DIVIDER
+   Thin decorative line between website sections
+========================================= */
+
+.section-divider {
+    width: 70%;
+    height: 1px;
+    margin: 0 auto;
+
+    /* Transparent edges create a fading effect */
+    background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.7),
+        transparent
+    );
+}
+
+
+/* =========================================
+   OPENING HOURS SECTION
+   Main layout and background of the section
+========================================= */
+
+.work-hours {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    min-height: 100vh;
+    padding: 50px 20px;
+
+    color: white;
+    
+    /* Dark overlay makes the text easier to read */
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("images/restaurant-bg2.jpg");
+
+    /* Make the background cover the entire section */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================
+   OPENING HOURS HEADER
+   Contains the title and current open/closed status
+========================================= */
+
+.work-hours-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+
+    margin-bottom: 35px;
+}
+
+/* Opening-hours title */
+.work-hours-title {
+    font-size: 3rem;
+    margin: 0;
+
+    -webkit-text-stroke: 1px black;
+}
+
+/* Shared appearance of the open/closed indicator */
+.open-text {
+    font-size: 1.3rem;
+    margin: 0;
+    padding: 8px 15px;
+
+    border-radius: 20px;
+}
+
+/* Green indicator when restaurant is open */
+.open-text.is-open {
+    background-color: #28a745;
+    color: white;
+}
+
+/* Red indicator when restaurant is closed */
+.open-text.is-closed {
+    background-color: #dc3545;
+    color: white;
+}
+
+
+/* =========================================
+   OPENING HOURS LIST
+   Controls the layout of the days and their hours
+========================================= */
+
+/* Limits the width of the weekly schedule */
+.hours-list {
+    width: 100%;
+    max-width: 500px;
+}
+
+/* Each row contains a day and its opening hours */
+.work-hours-description {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 1.2rem;
+    padding: 12px 20px;
+    margin: 0;
+
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN
+   Adjustments for smaller screens such as phones
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* Reduce the home title size */
+    .home-title {
+        font-size: 2.8rem;
+    }
+
+    /* Stack the opening-hours title and status vertically */
+    .work-hours-header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    /* Reduce the opening-hours title size */
+    .work-hours-title {
+        font-size: 2.2rem;
+    }
+
+    /* Make the weekly schedule fit smaller screens */
+    .work-hours-description {
+        font-size: 1rem;
+        padding: 12px 5px;
+    }
+}
+
+
+
+/* =========================================
+   MENU SECTION
+   Main section background and layout
+========================================= */
+
+.menu {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    padding: 50px 20px;
+
+    color: white;
+
+    /* Background of the entire section */
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("images/restaurant-bg2.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* =========================================
+   MENU BOARD
+   Container holding the image and menu content
+========================================= */
+
+.menu-board {
+    position: relative;
+
+    width: 100%;
+    max-width: 600px;
+
+    /* Allows the image and content to overlap */
+}
+
+
+/* =========================================
+   MENU BACKGROUND IMAGE
+   Image displayed inside the menu board
+========================================= */
+
+.menu-background {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+
+/* =========================================
+   MENU BOARD CONTENT
+   Places the title and categories on top of the image
+========================================= */
+
+.menu-board-content {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px;
+}
+
+
+/* =========================================
+   MENU HEADER
+========================================= */
+
+.menu-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.menu-title {
+    font-size: 3rem;
+    margin: 0;
+
+    -webkit-text-stroke: 1px black;
+}
+
+.return-button-container {
+    position: relative;
+    width: 100%;
+    height: 40px;
+
+}
+
+.menu-return-button {
+    width: 40px;
+    height: 100%;
+
+    display: none;
+
+    left: 30px;
+
+    padding: 0;
+    border: none;
+    background: transparent;
+}
+
+.menu-return-button.active {
+    display: block;
+    cursor: pointer;
+}
+
+.menu-return-button img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   MENU CATEGORY LIST
+========================================= */
+
+.binding-menu-list {
+    width: 95%;
+    max-width: 500px;
+    display:block  ;
+}
+
+.binding-menu-list.unactive {
+    display: none;
+}
+
+
+/* =========================================
+   MENU CATEGORY ITEMS
+========================================= */
+
+.menu-content-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    width: 100%;
+
+    font-family: inherit;
+    font-size: 1.2rem;
+    color: inherit;
+    text-align: left;
+
+    padding: 12px 20px;
+    margin: 0;
+
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+    background: transparent;
+    cursor: pointer;
+
+    transition: color 0.3s ease;
+}
+
+
+
+.menu-content-item:hover {
+    color: lightblue;
+}
+
+.category-list {
+    width: 95%;
+    max-width: 500px;
+    display: none;
+}
+
+.category-list.active {
+    width: 95%;
+    max-width: 500px;
+    display: block;
+}
+
+.dish {
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 1.2rem;
+    padding: 12px 20px;
+    margin: 0;
+
+}
+
+.dish-description {
+    font-size: 1rem;
+    padding: 12px 20px;
+    margin: 0;
+
+    color: rgba(255, 255, 255, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+}
+
+
+[hidden] {
+    display: none !important;
+}
+
+
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+    padding: 20px 20px;
+
+    /* Background of the entire section */
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        url("images/restaurant-bg2.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+.gallery-board {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    width: 100%;
+    max-width: 600px;
+}
+
+/* Big image on top */
+.gallery-image-button {
+    width: 100%;
+    height: 350px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.gallery-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Row of small images */
+.gallery-image-row {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Each small image takes an equal share of the row */
+.gallery-image-row button {
+    flex: 1;
+    min-width: 0;
+    height: 130px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.gallery-image-row img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.see-more-button {
+    flex: 1;
+    min-width: 0;
+    height: 130px;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.see-more-image{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+
+    opacity: 0.5;
+
+    background-image: linear-gradient(rgba(255, 255, 255, 0.214), rgba(255, 255, 255, 0.214));
+    background-image: url("images/menu-background.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.gallery-modal{
+    display: none;
+
+    position: fixed;
+    align-items: center;
+    justify-content: center;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    background-color: rgba(0, 0, 0, 0.8);
+    
+}
+
+.gallery-modal.active{
+    display: flex;
+    z-index: 2000;
+}
+
+.gallery-window {
+    position: relative;
+    width: 90%;
+    max-width: 800px;
+    height: 90%;
+    max-height: 600px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background-color: rgb(45, 45, 45);
+    border-radius: 10px;
+
+    gap: 20px;
+}
+
+.gallery-close{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+
+.gallery-image1 {
+    width: 90%;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: none;
+}
+
+.gallery-image2 {
+    width: 90%;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: none;
+}
+
+.gallery-image3 {
+    width: 90%;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: none;
+}
+
+.gallery-image4 {
+    width: 90%;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: none;
+}
+
+.gallery-image5 {
+    width: 90%;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: none;
+}
+
+.gallery-image6 {
+    width: 90%;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: none;
+}
+
+.gallery-image7 {
+    width: 90%;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: none;
+}
+
+.gallery-image8 {
+    width: 90%;
+    height: 350px;
+    object-fit: contain;
+    border-radius: 10px;
+    display: none;
+}
+
+.gallery-image1.active{
+    display: block;
+}
+
+.gallery-image2.active{
+    display: block;
+}
+
+.gallery-image3.active{
+    display: block;
+}
+
+.gallery-image4.active{
+    display: block;
+}
+
+.gallery-image5.active{
+    display: block;
+}
+
+.gallery-image6.active{
+    display: block;
+}
+
+.gallery-image7.active{
+    display: block;
+}
+
+.gallery-image8.active{
+    display: block;
+}
+
+.gallery-navigation{
+    
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+}
+
+.gallery-navigation button {
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    color: white;
+    font-size: 2rem;
+    padding: 10px 20px;
+    cursor: pointer;
+    border-radius: 5px;
+    background: transparent;
+}
+
+.gallery-prev.unactive{
+    visibility: hidden;
+}
+
+.gallery-next.unactive{
+    visibility: hidden;
+}
+
+.web-closer{
+    height: 50px;
+    width: 100%;
+
+    background-color: grey;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.advertising-text{
+    font-size: 1.2rem;
+    color: white;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    border: none;
+    background: transparent;
+    
+
+}
+
+
+.advertising-text:hover{
+    color:rgb(0, 136, 255);
+}
+
+
+

@@ -1,0 +1,380 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Basic page settings -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Website title shown in the browser tab -->
+    <title>Restaurant Name</title>
+
+    <!-- Connect the CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Import Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700&family=Frank+Ruhl+Libre:wght@400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- =========================================
+         NAVIGATION MENU
+         Fixed menu button that opens the navigation links
+    ========================================== -->
+
+    <button class="menu-button" onclick="toggleMenu()">
+        <img src="images/nav_logo.svg" alt="Menu">
+    </button>
+
+    <!-- Hidden menu that appears when the button is clicked -->
+    <div class="menu-content" id="menuContent">
+
+        <!-- Each link navigates to a website section -->
+        <a href="#home" onclick="toggleMenu()">Home</a>
+        <a href="#work-hours" onclick="toggleMenu()">Opening Hours</a>
+        <a href="#menu" onclick="toggleMenu()">Menu</a>
+        <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+
+    </div>
+
+
+    <!-- =========================================
+         HOME SECTION
+         Main landing section of the website
+    ========================================== -->
+
+    <section class="home" id="home">
+
+        <!-- Main restaurant heading -->
+        <h1 class="home-title">Restaurant Name</h1>
+
+        <!-- Short restaurant description -->
+        <p class="home-description">
+            Description of the restaurant goes here.
+        </p>
+
+        <!-- Buttons for navigation and contacting the restaurant -->
+        <div class="home-buttons">
+
+            <button class="waze-button" onclick="openWaze()">
+                Waze
+            </button>
+
+            <button class="call-button" onclick="callRestaurant()">
+                Call
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         SECTION DIVIDER
+         Decorative line separating the home section
+         from the opening-hours section
+    ========================================== -->
+
+    <div class="section-divider"></div>
+
+
+    <!-- =========================================
+         OPENING HOURS SECTION
+         Displays the restaurant's weekly opening hours
+         and whether it is currently open
+    ========================================== -->
+
+    <section class="work-hours" id="work-hours">
+
+        <!-- Header containing the section title and open status -->
+        <div class="work-hours-header">
+
+            <h2 class="work-hours-title">Opening Hours</h2>
+
+            <!-- JavaScript updates this text automatically -->
+            <p class="open-text" id="openText">Thinking...</p>
+
+        </div>
+
+
+        <!-- Weekly opening-hours list -->
+        <div class="hours-list">
+
+            <p class="work-hours-description">
+                Sunday <span>10:00 AM - 10:00 PM</span>
+            </p>
+
+            <p class="work-hours-description">
+                Monday <span>10:00 AM - 10:00 PM</span>
+            </p>
+
+            <p class="work-hours-description">
+                Tuesday <span>10:00 AM - 10:00 PM</span>
+            </p>
+
+            <p class="work-hours-description">
+                Wednesday <span>10:00 AM - 10:00 PM</span>
+            </p>
+
+            <p class="work-hours-description">
+                Thursday <span>10:00 AM - 10:00 PM</span>
+            </p>
+
+            <p class="work-hours-description">
+                Friday <span>10:00 AM - 10:00 PM</span>
+            </p>
+
+            <p class="work-hours-description">
+                Saturday <span>10:00 AM - 10:00 PM</span>
+            </p>
+
+        </div>
+
+    </section>
+
+
+    <!-- =========================================
+         SECTION DIVIDER
+         Decorative line separating the home section
+         from the opening-hours section
+    ========================================== -->
+
+    <div class="section-divider"></div>
+
+
+    
+
+<!-- =========================================
+     MENU SECTION
+========================================== -->
+
+<section class="menu" id="menu">
+
+    <div class="menu-board">
+
+        <!-- Menu board background image -->
+        <img
+            src="images/menu-background.jpg"
+            alt="Menu background"
+            class="menu-background"
+        >
+
+        <!-- Content displayed over the image -->
+        <div class="menu-board-content">
+
+            <div class="return-button-container">
+
+            <!-- Return button -->
+            <button
+                class="menu-return-button"
+                id="menuReturnButton"
+                onclick="returnToBinding()"
+                
+            >
+                <img src="images/return-arrow-transparent.svg" alt="Return">
+            </button>
+
+            </div>
+
+            <!-- Menu title -->
+            <div class="menu-header">
+                <h2 class="menu-title">Menu</h2>
+            </div>
+
+            <!-- Category selection -->
+            <div class="binding-menu-list" id="bindingMenuList">
+                <button class="menu-content-item" onclick="showMenu('startersList')">
+                    Starters <span>...</span>
+                </button>
+
+                <button class="menu-content-item" onclick="showMenu('main-courseList')">
+                    Main Course <span>...</span>
+                </button>
+
+                <button class="menu-content-item" onclick="showMenu('sidesList')">
+                    Sides <span>...</span>
+                </button>
+
+                <button class="menu-content-item" onclick="showMenu('dessertsList')">
+                    Desserts <span>...</span>
+                </button>
+
+                <button class="menu-content-item" onclick="showMenu('drinksList')">
+                    Drinks <span>...</span>
+                </button>
+            </div>
+
+             <div class="category-list" id="startersList" >
+
+                <p class="dish" id="dish" >salad<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >2<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >3<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >4<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >5<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+
+            </div>
+
+            <div class="category-list" id="main-courseList" >
+
+                <p class="dish" id="dish" >hamburger<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >2<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >3<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >4<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >5<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+
+            </div>
+
+            <div class="category-list" id="sidesList" >
+
+                <p class="dish" id="dish" >fries<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >2<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >3<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >4<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >5<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+
+            </div>
+
+            <div class="category-list" id="dessertsList" >
+
+                <p class="dish" id="dish" >chocolate cake<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >2<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >3<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >4<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >5<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+
+            </div>
+
+            <div class="category-list" id="drinksList" >
+
+                <p class="dish" id="dish" >soda<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >2<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >3<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >4<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+                <p class="dish" id="dish" >5<span>...</span></p>
+                <p class="dish-description" id="dishDescription1" >2<span>...</span></p>
+
+            </div>
+
+            <!-- Selected category content -->
+            <div class="menu-items-list" id="menuItemsList" hidden>
+                <!-- JavaScript will insert the selected dishes here -->
+            </div>
+
+            
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<div class="section-divider"></div>
+
+
+<section class="gallery" id="gallery">
+
+    <div class="gallery-board" id="galleryBoard">
+
+        <!-- Gallery images -->
+         <button class="gallery-image-button" onclick="openGallery(1)">
+            <img src="images/menu-background.jpg" alt="Gallery Image" class="gallery-image">
+        </button>
+
+        <div class="gallery-image-row">
+            <button  onclick="openGallery(2)">
+                <img src="images/menu-background.jpg" alt="Gallery Image" class="side-gallery-image">
+            </button>
+            <button  onclick="openGallery(3)">
+                <img src="images/menu-background.jpg" alt="Gallery Image" class="side-gallery-image">
+            </button>
+            <button  onclick="openGallery(4)">              
+                <img src="images/plus.png" alt="see more" class="see-more-image">
+            </button>
+        </div>
+        
+
+    </div>
+
+</section>
+
+
+<div class="web-closer">
+    <button class="advertising-text">OXY Web Development</button>
+</div>
+
+
+<!-- GALLERY MODAL -->
+<div class="gallery-modal" id="galleryModal">
+
+    <div class="gallery-window">
+
+        <!-- Close button -->
+        <button class="gallery-close" onclick="closeGallery()">
+            <img src="images/close-icon.svg" alt="Close" >
+        </button>
+
+        <!-- Gallery images -->
+        <img src="images/gallery1.jpg" alt="Restaurant photo" class="gallery-image1" id="galleryImage1">
+        <img src="images/gallery2.jpg" alt="Restaurant photo" class="gallery-image2" id="galleryImage2">
+        <img src="images/gallery3.jpg" alt="Restaurant photo" class="gallery-image3" id="galleryImage3">
+        <img src="images/gallery4.jpg" alt="Restaurant photo" class="gallery-image4" id="galleryImage4">
+        <img src="images/gallery1.jpg" alt="Restaurant photo" class="gallery-image5" id="galleryImage5">
+        <img src="images/gallery2.jpg" alt="Restaurant photo" class="gallery-image6" id="galleryImage6">
+        <img src="images/gallery3.jpg" alt="Restaurant photo" class="gallery-image7" id="galleryImage7">
+        <img src="images/gallery4.jpg" alt="Restaurant photo" class="gallery-image8" id="galleryImage8">
+
+
+        <div class="gallery-navigation">
+            <button class="gallery-prev" onclick="prevImage()" id="prevImage">
+                <img src="images/prev-image-icon.svg" alt="Previous">
+            </button>
+            <button class="gallery-next" onclick="nextImage()" id="nextImage">
+                <img src="images/next-image-icon.svg" alt="Next">
+            </button>
+        </div>
+        
+
+    </div>
+
+</div>
+
+
+
+
+
+    <!-- Connect the JavaScript file -->
+    <!-- Placed at the bottom so the HTML elements exist before the script runs -->
+    <script src="script.js"></script>
+
+</body>
+</html>
