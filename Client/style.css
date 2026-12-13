@@ -1,3 +1,28 @@
+/* =========================================
+   THEME
+   Change the colors and fonts of the whole website here
+========================================= */
+
+:root {
+    --gold: #d9b25f;
+    --gold-light: #f0d596;
+    --gold-line: rgba(217, 178, 95, 0.28);
+
+    --background: #0e0c0a;
+    --surface: #191512;
+    --text: #f6efe2;
+    --text-soft: #bfb4a2;
+
+    --open: #7fd39a;
+    --closed: #f29a8e;
+
+    --title-font: 'Frank Ruhl Libre', serif;
+    --body-font: 'Heebo', sans-serif;
+
+    /* Grows and shrinks with the screen size */
+    --section-space: clamp(64px, 10vw, 120px);
+}
+
 
 /* =========================================
    GENERAL SETTINGS
@@ -12,75 +37,135 @@
 /* Smooth scrolling when clicking navigation links */
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
 /* Remove default browser spacing */
 body {
     margin: 0;
-    font-family: 'Heebo', sans-serif;
-    background-color: black;
+    font-family: var(--body-font);
+    line-height: 1.5;
+    color: var(--text);
+    background-color: var(--background);
+}
+
+/* Stop the page from scrolling behind the open gallery */
+body:has(.gallery-modal.active) {
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    color: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Visible outline for keyboard users */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+/* Shared style for all section titles */
+.work-hours-title,
+.menu-title,
+.gallery-title {
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: clamp(2.2rem, 6vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.1;
+    text-align: center;
+    text-wrap: balance;
 }
 
 
 /* =========================================
    NAVIGATION BUTTON
-   Controls the fixed menu button in the top-right corner
+   Fixed menu button in the top-right corner
 ========================================= */
 
 .menu-button {
     position: fixed;
-    top: 10px;
-    right: 10px;
+    top: calc(14px + env(safe-area-inset-top));
+    right: calc(14px + env(safe-area-inset-right));
     z-index: 1000;
 
-    width: 80px;
-    height: 80px;
-
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
     padding: 0;
-    border: none;
-    background: transparent;
-    cursor: pointer;
+
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    background-color: rgba(14, 12, 10, 0.85);
+    transition: border-color 0.2s ease;
 }
 
-/* Makes the logo fill the menu button */
+.menu-button:hover {
+    border-color: var(--gold);
+}
+
 .menu-button img {
-    width: 100%;
-    height: 100%;
+    width: 24px;
+    height: 24px;
     object-fit: contain;
 }
 
 
 /* =========================================
    NAVIGATION MENU
-   Controls the appearance of the dropdown menu
+   Dropdown with links to each section
 ========================================= */
 
 /* Menu is hidden by default */
 .menu-content {
-    display: none;
-
     position: fixed;
-    top: 100px;
-    right: 10px;
+    top: calc(76px + env(safe-area-inset-top));
+    right: calc(14px + env(safe-area-inset-right));
     z-index: 999;
 
-    background-color: white;
-    padding: 20px;
-    border-radius: 10px;
+    min-width: 210px;
+    padding: 8px;
+    border: 1px solid var(--gold-line);
+    border-radius: 14px;
+    background-color: var(--surface);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+/* JavaScript adds this class to show the menu */
+.menu-content.active {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
 }
 
 /* Style for individual navigation links */
 .menu-content a {
     display: block;
-    padding: 10px;
-
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 1.05rem;
     text-decoration: none;
-    color: black;
+    color: var(--text);
 }
 
-/* JavaScript adds this class to show the menu */
-.menu-content.active {
-    display: block;
+.menu-content a:hover {
+    color: var(--gold-light);
+    background-color: rgba(217, 178, 95, 0.1);
 }
 
 
@@ -93,38 +178,41 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: flex-start;
+    justify-content: center;
 
-    height: 100vh;
-    padding: 100px 20px 20px;
-
+    /* svh keeps the section correct when the phone's address bar is visible */
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 90px 24px;
     text-align: center;
-    color: white;
 
-    /* Dark overlay makes the text easier to read */
+    /* Dark overlay makes the text easier to read and blends into the next section */
     background-image:
-        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        linear-gradient(rgba(14, 12, 10, 0.45), rgba(14, 12, 10, 0.5) 60%, var(--background)),
         url("images/restaurant-bg.jpg");
-
-    /* Make the background cover the entire section */
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
 }
 
 /* Main restaurant heading */
 .home-title {
-    font-family: 'Frank Ruhl Libre', serif;
-    font-size: 4rem;
-    margin-top: 0;
-
-    /* Adds a black outline around the letters */
-    -webkit-text-stroke: 1px black;
+    margin: 0;
+    font-family: var(--title-font);
+    font-size: clamp(3rem, 10vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+    text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6);
 }
 
 /* Restaurant description */
 .home-description {
-    font-size: 1.3rem;
+    max-width: 34ch;
+    margin: 22px 0 0;
+    font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+    text-wrap: balance;
+    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.8);
 }
 
 
@@ -136,31 +224,40 @@ body {
 .home-buttons {
     display: flex;
     justify-content: center;
-    gap: 20px;
-
-    /* Space between the description and buttons */
-    margin-top: 30px;
+    gap: 14px;
+    width: 100%;
+    max-width: 380px;
+    margin-top: 36px;
 }
 
 /* Shared style for both buttons */
 .home-buttons button {
-    padding: 15px 40px;
+    flex: 1;
+    min-height: 54px;
+    padding: 12px 20px;
+    border: 1px solid var(--gold);
+    border-radius: 10px;
     font-size: 1.1rem;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Waze button appearance */
 .waze-button {
-    background-color: #33ccff;
-    color: black;
+    background-color: rgba(14, 12, 10, 0.6);
+    color: var(--gold-light);
 }
 
-/* Call button appearance */
+.waze-button:hover {
+    background-color: rgba(217, 178, 95, 0.2);
+}
+
 .call-button {
-    background-color: #28a745;
-    color: white;
+    background-color: var(--gold);
+    color: #1b1408;
+}
+
+.call-button:hover {
+    background-color: var(--gold-light);
 }
 
 
@@ -175,12 +272,7 @@ body {
     margin: 0 auto;
 
     /* Transparent edges create a fading effect */
-    background: linear-gradient(
-        to right,
-        transparent,
-        rgba(255, 255, 255, 0.7),
-        transparent
-    );
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
 }
 
 
@@ -193,65 +285,45 @@ body {
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: var(--section-space) 20px;
 
-    min-height: 100vh;
-    padding: 50px 20px;
-
-    color: white;
-    
-    /* Dark overlay makes the text easier to read */
     background-image:
-        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+        linear-gradient(var(--background), rgba(14, 12, 10, 0.6) 30%, rgba(14, 12, 10, 0.6) 70%, var(--background)),
         url("images/restaurant-bg2.jpg");
-
-    /* Make the background cover the entire section */
     background-size: cover;
     background-position: center;
-    background-repeat: no-repeat;
 }
 
-
-/* =========================================
-   OPENING HOURS HEADER
-   Contains the title and current open/closed status
-========================================= */
-
+/* Contains the title and current open/closed status */
 .work-hours-header {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: 30px;
-
-    margin-bottom: 35px;
-}
-
-/* Opening-hours title */
-.work-hours-title {
-    font-size: 3rem;
-    margin: 0;
-
-    -webkit-text-stroke: 1px black;
+    gap: 14px 24px;
+    margin-bottom: 32px;
 }
 
 /* Shared appearance of the open/closed indicator */
 .open-text {
-    font-size: 1.3rem;
     margin: 0;
-    padding: 8px 15px;
-
+    padding: 5px 14px;
+    border: 1px solid currentColor;
     border-radius: 20px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-soft);
+    background-color: rgba(14, 12, 10, 0.7);
 }
 
 /* Green indicator when restaurant is open */
 .open-text.is-open {
-    background-color: #28a745;
-    color: white;
+    color: var(--open);
 }
 
 /* Red indicator when restaurant is closed */
 .open-text.is-closed {
-    background-color: #dc3545;
-    color: white;
+    color: var(--closed);
 }
 
 
@@ -260,180 +332,121 @@ body {
    Controls the layout of the days and their hours
 ========================================= */
 
-/* Limits the width of the weekly schedule */
 .hours-list {
     width: 100%;
-    max-width: 500px;
+    max-width: 520px;
+    padding: 10px;
+    border: 1px solid var(--gold-line);
+    border-radius: 16px;
+    background-color: rgba(20, 17, 14, 0.88);
 }
 
 /* Each row contains a day and its opening hours */
 .work-hours-description {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-
-    font-size: 1.2rem;
-    padding: 12px 20px;
+    gap: 0 16px;
     margin: 0;
-
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-
-/* =========================================
-   RESPONSIVE DESIGN
-   Adjustments for smaller screens such as phones
-========================================= */
-
-@media (max-width: 600px) {
-
-    /* Reduce the home title size */
-    .home-title {
-        font-size: 2.8rem;
-    }
-
-    /* Stack the opening-hours title and status vertically */
-    .work-hours-header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    /* Reduce the opening-hours title size */
-    .work-hours-title {
-        font-size: 2.2rem;
-    }
-
-    /* Make the weekly schedule fit smaller screens */
-    .work-hours-description {
-        font-size: 1rem;
-        padding: 12px 5px;
-    }
+.work-hours-description:last-child {
+    border-bottom: none;
 }
 
+.work-hours-description span {
+    color: var(--text-soft);
+    font-variant-numeric: tabular-nums;
+}
+
+/* JavaScript adds this class to the current day */
+.work-hours-description.is-today {
+    border-bottom-color: transparent;
+    border-radius: 8px;
+    font-weight: 700;
+    background-color: rgba(217, 178, 95, 0.14);
+}
+
+.work-hours-description.is-today,
+.work-hours-description.is-today span {
+    color: var(--gold-light);
+}
 
 
 /* =========================================
    MENU SECTION
-   Main section background and layout
+   Main section layout
 ========================================= */
 
 .menu {
     display: flex;
     justify-content: center;
-    align-items: center;
-
-    min-height: 100vh;
-    padding: 50px 20px;
-
-    color: white;
-
-    /* Background of the entire section */
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-        url("images/restaurant-bg2.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    padding: var(--section-space) 16px;
 }
 
-
-/* =========================================
-   MENU BOARD
-   Container holding the image and menu content
-========================================= */
-
+/* The frame image is drawn as a border, so the corners keep their
+   shape while the board grows to fit any number of dishes */
 .menu-board {
-    position: relative;
+    --frame: clamp(52px, 12vw, 92px);
 
     width: 100%;
-    max-width: 600px;
-
-    /* Allows the image and content to overlap */
+    max-width: 640px;
+    border: var(--frame) solid transparent;
+    border-image: url("images/menu-background.jpg") 210 fill / var(--frame) stretch;
 }
-
-
-/* =========================================
-   MENU BACKGROUND IMAGE
-   Image displayed inside the menu board
-========================================= */
-
-.menu-background {
-    display: block;
-
-    width: 100%;
-    height: auto;
-}
-
-
-/* =========================================
-   MENU BOARD CONTENT
-   Places the title and categories on top of the image
-========================================= */
 
 .menu-board-content {
-    position: absolute;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
+    min-height: 440px;
 
-    padding: 30px;
+    /* Let the text use some of the empty space inside the frame */
+    margin: 0 calc(var(--frame) * -0.45);
+
+    /* Soft shade that dims the pattern behind the text */
+    background-color: rgba(18, 19, 19, 0.72);
+    box-shadow: 0 0 16px 12px rgba(18, 19, 19, 0.72);
+}
+
+.menu-header {
+    margin-bottom: 24px;
 }
 
 
 /* =========================================
-   MENU HEADER
+   RETURN BUTTON
+   Goes back from the dishes to the categories
 ========================================= */
 
-.menu-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 15px;
-
-    margin-bottom: 20px;
-}
-
-.menu-title {
-    font-size: 3rem;
-    margin: 0;
-
-    -webkit-text-stroke: 1px black;
-}
-
-.return-button-container {
-    position: relative;
-    width: 100%;
-    height: 40px;
-
-}
-
 .menu-return-button {
-    width: 40px;
-    height: 100%;
-
     display: none;
+    position: absolute;
+    top: -4px;
+    left: 0;
 
-    left: 30px;
-
-    padding: 0;
-    border: none;
-    background: transparent;
+    width: 48px;
+    height: 48px;
+    padding: 12px;
+    border: 1px solid var(--gold-line);
+    border-radius: 50%;
+    background-color: rgba(14, 12, 10, 0.7);
 }
 
 .menu-return-button.active {
     display: block;
-    cursor: pointer;
+}
+
+.menu-return-button:hover {
+    border-color: var(--gold);
 }
 
 .menu-return-button img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: contain;
@@ -441,393 +454,318 @@ body {
 
 
 /* =========================================
-   MENU CATEGORY LIST
+   MENU CATEGORIES
 ========================================= */
 
 .binding-menu-list {
-    width: 95%;
-    max-width: 500px;
-    display:block  ;
+    width: 100%;
 }
 
 .binding-menu-list.unactive {
     display: none;
 }
 
-
-/* =========================================
-   MENU CATEGORY ITEMS
-========================================= */
-
 .menu-content-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
     width: 100%;
-
-    font-family: inherit;
-    font-size: 1.2rem;
-    color: inherit;
-    text-align: left;
-
-    padding: 12px 20px;
-    margin: 0;
+    min-height: 66px;
+    padding: 12px;
 
     border: none;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-
+    border-bottom: 1px solid var(--gold-line);
     background: transparent;
-    cursor: pointer;
-
-    transition: color 0.3s ease;
+    font-family: var(--title-font);
+    font-size: 1.4rem;
+    text-align: left;
+    transition: color 0.2s ease, background-color 0.2s ease;
 }
 
+.menu-content-item:last-child {
+    border-bottom: none;
+}
 
+.menu-content-item span {
+    color: var(--gold);
+}
 
 .menu-content-item:hover {
-    color: lightblue;
+    color: var(--gold-light);
+    background-color: rgba(217, 178, 95, 0.08);
 }
 
+
+/* =========================================
+   DISHES
+========================================= */
+
 .category-list {
-    width: 95%;
-    max-width: 500px;
     display: none;
+    width: 100%;
 }
 
 .category-list.active {
-    width: 95%;
-    max-width: 500px;
     display: block;
+    animation: fade-in 0.3s ease;
 }
 
+/* Dish name on the left, price on the right */
 .dish {
     display: flex;
     justify-content: space-between;
-
-    font-size: 1.2rem;
-    padding: 12px 20px;
+    gap: 16px;
     margin: 0;
+    padding: 14px 12px 0;
+    font-size: 1.15rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
 
+.dish span {
+    flex-shrink: 0;
+    color: var(--gold-light);
 }
 
 .dish-description {
-    font-size: 1rem;
-    padding: 12px 20px;
     margin: 0;
+    padding: 2px 12px 14px;
+    font-size: 0.98rem;
+    color: var(--text-soft);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    overflow-wrap: anywhere;
+}
 
-    color: rgba(255, 255, 255, 0.8);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+.dish-description:last-child {
+    border-bottom: none;
+}
 
+@keyframes fade-in {
+    from { opacity: 0; }
 }
 
 
-[hidden] {
-    display: none !important;
-}
-
-
+/* =========================================
+   GALLERY SECTION
+========================================= */
 
 .gallery {
     display: flex;
-    justify-content: center;
+    flex-direction: column;
     align-items: center;
-
-    min-height: 100vh;
-    padding: 20px 20px;
-
-    /* Background of the entire section */
-    background-image:
-        linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-        url("images/restaurant-bg2.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
+    gap: 32px;
+    padding: var(--section-space) 16px;
 }
-
 
 .gallery-board {
     display: flex;
     flex-direction: column;
     gap: 10px;
-
     width: 100%;
-    max-width: 600px;
+    max-width: 760px;
+}
+
+/* Shared style for every gallery button */
+.gallery-board button {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    border-radius: 12px;
+    background-color: var(--surface);
+}
+
+.gallery-board img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.gallery-board button:hover img {
+    transform: scale(1.04);
 }
 
 /* Big image on top */
 .gallery-image-button {
     width: 100%;
-    height: 350px;
-    border: none;
-    background: transparent;
-    padding: 0;
-    cursor: pointer;
+    aspect-ratio: 16 / 10;
 }
 
-.gallery-image {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
-}
-
-/* Row of small images */
+/* Row of small images, each taking an equal share */
 .gallery-image-row {
-    display: flex;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-    width: 100%;
 }
 
-/* Each small image takes an equal share of the row */
 .gallery-image-row button {
-    flex: 1;
-    min-width: 0;
-    height: 130px;
-    border: none;
-    background: transparent;
-    padding: 0;
-    cursor: pointer;
+    aspect-ratio: 1;
 }
 
-.gallery-image-row img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
+/* Plus icon that opens the rest of the gallery */
+.gallery-board .see-more-image {
+    padding: 34%;
+    object-fit: contain;
+    opacity: 0.8;
 }
 
-.see-more-button {
-    flex: 1;
-    min-width: 0;
-    height: 130px;
-    border: none;
-    background: transparent;
-    padding: 0;
-    cursor: pointer;
-}
 
-.see-more-image{
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 10px;
+/* =========================================
+   GALLERY MODAL
+   Full-screen image viewer
+========================================= */
 
-    opacity: 0.5;
-
-    background-image: linear-gradient(rgba(255, 255, 255, 0.214), rgba(255, 255, 255, 0.214));
-    background-image: url("images/menu-background.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-}
-
-.gallery-modal{
+.gallery-modal {
     display: none;
-
     position: fixed;
-    align-items: center;
-    justify-content: center;
-
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    background-color: rgba(0, 0, 0, 0.8);
-    
-}
-
-.gallery-modal.active{
-    display: flex;
+    inset: 0;
     z-index: 2000;
+    background-color: rgba(8, 7, 6, 0.96);
 }
 
+.gallery-modal.active {
+    display: block;
+    animation: fade-in 0.2s ease;
+}
+
+/* The bottom space is reserved for the arrows */
 .gallery-window {
     position: relative;
-    width: 90%;
-    max-width: 800px;
-    height: 90%;
-    max-height: 600px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
-    background-color: rgb(45, 45, 45);
-    border-radius: 10px;
-
-    gap: 20px;
-}
-
-.gallery-close{
-    position: absolute;
-    top: 10px;
-    left: 10px;
-    background: transparent;
-    border: none;
-    cursor: pointer;
-}
-
-
-.gallery-image1 {
-    width: 90%;
-    height: 350px;
-    object-fit: contain;
-    border-radius: 10px;
-    display: none;
-}
-
-.gallery-image2 {
-    width: 90%;
-    height: 350px;
-    object-fit: contain;
-    border-radius: 10px;
-    display: none;
-}
-
-.gallery-image3 {
-    width: 90%;
-    height: 350px;
-    object-fit: contain;
-    border-radius: 10px;
-    display: none;
-}
-
-.gallery-image4 {
-    width: 90%;
-    height: 350px;
-    object-fit: contain;
-    border-radius: 10px;
-    display: none;
-}
-
-.gallery-image5 {
-    width: 90%;
-    height: 350px;
-    object-fit: contain;
-    border-radius: 10px;
-    display: none;
-}
-
-.gallery-image6 {
-    width: 90%;
-    height: 350px;
-    object-fit: contain;
-    border-radius: 10px;
-    display: none;
-}
-
-.gallery-image7 {
-    width: 90%;
-    height: 350px;
-    object-fit: contain;
-    border-radius: 10px;
-    display: none;
-}
-
-.gallery-image8 {
-    width: 90%;
-    height: 350px;
-    object-fit: contain;
-    border-radius: 10px;
-    display: none;
-}
-
-.gallery-image1.active{
-    display: block;
-}
-
-.gallery-image2.active{
-    display: block;
-}
-
-.gallery-image3.active{
-    display: block;
-}
-
-.gallery-image4.active{
-    display: block;
-}
-
-.gallery-image5.active{
-    display: block;
-}
-
-.gallery-image6.active{
-    display: block;
-}
-
-.gallery-image7.active{
-    display: block;
-}
-
-.gallery-image8.active{
-    display: block;
-}
-
-.gallery-navigation{
-    
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
     width: 100%;
+    height: 100%;
+    padding: 76px 16px 96px;
+
+    /* Sideways swipes change the image (see script.js) */
+    touch-action: pan-y pinch-zoom;
+}
+
+/* Only the image with the "active" class is shown */
+.gallery-window > img {
+    display: none;
+    width: 100%;
+    max-width: 1000px;
+    height: 100%;
+    object-fit: contain;
+}
+
+.gallery-window > img.active {
+    display: block;
+    animation: fade-in 0.25s ease;
+}
+
+.gallery-close {
+    position: absolute;
+    top: calc(14px + env(safe-area-inset-top));
+    right: calc(14px + env(safe-area-inset-right));
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.gallery-close img,
+.gallery-navigation img {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* Arrows sit at the bottom, within reach of the thumb */
+.gallery-navigation {
+    position: absolute;
+    bottom: calc(22px + env(safe-area-inset-bottom));
+    left: 50%;
     display: flex;
-    justify-content: space-between;
-    padding: 0 20px;
+    gap: 32px;
+    transform: translateX(-50%);
 }
 
 .gallery-navigation button {
-    background-color: rgba(0, 0, 0, 0.5);
+    width: 52px;
+    height: 52px;
+    padding: 4px;
     border: none;
-    color: white;
-    font-size: 2rem;
-    padding: 10px 20px;
-    cursor: pointer;
-    border-radius: 5px;
+    border-radius: 50%;
     background: transparent;
 }
 
-.gallery-prev.unactive{
+.gallery-close:hover,
+.gallery-navigation button:hover {
+    background-color: rgba(217, 178, 95, 0.3);
+}
+
+.gallery-prev.unactive,
+.gallery-next.unactive {
     visibility: hidden;
 }
 
-.gallery-next.unactive{
-    visibility: hidden;
+/* Phones held sideways: use the height for the image, arrows on the sides */
+@media (max-height: 500px) {
+
+    .gallery-window {
+        padding: 16px 84px;
+    }
+
+    .gallery-navigation {
+        top: 50%;
+        bottom: auto;
+        left: 0;
+        justify-content: space-between;
+        width: 100%;
+        padding: 0 16px;
+        transform: translateY(-50%);
+    }
 }
 
-.web-closer{
-    height: 50px;
-    width: 100%;
 
-    background-color: grey;
+/* =========================================
+   FOOTER
+========================================= */
 
+.web-closer {
     display: flex;
     align-items: center;
     justify-content: center;
+    padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--gold-line);
 }
 
-
-.advertising-text{
-    font-size: 1.2rem;
-    color: white;
-    cursor: pointer;
-    transition: color 0.3s ease;
+.advertising-text {
+    min-height: 44px;
+    padding: 0 12px;
     border: none;
     background: transparent;
-    
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    transition: color 0.2s ease;
+}
 
+.advertising-text:hover {
+    color: var(--gold-light);
 }
 
 
-.advertising-text:hover{
-    color:rgb(0, 136, 255);
+/* =========================================
+   REDUCED MOTION
+   Respects visitors who turned animations off on their device
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
 }
-
-
-

@@ -1,7 +1,16 @@
 
 
+// =========================================
+// SHARED VARIABLES
+// Remember what is currently open, so different functions can use it.
+// Inside the functions below, "this.menuCategory" and "this.imageIndex"
+// refer to these same two variables.
+// =========================================
+
+// The dish list that is open right now (null = none opened yet)
 menuCategory = null;
 
+// The number (1 to 8) of the gallery image being shown (null = none opened yet)
 imageIndex = null;
 
 // =========================================
@@ -16,6 +25,11 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Repeat the check every 60,000 milliseconds (1 minute)
     setInterval(checkOpeningHours, 60000);
+
+    // Set up the features defined at the bottom of this file
+    highlightToday();
+    closeMenuOnOutsideClick();
+    enableGallerySwipe();
 
 });
 
@@ -126,40 +140,69 @@ function callRestaurant() {
 
 }
 
+// =========================================
+// MENU: BACK TO CATEGORIES
+// Runs when the return arrow is clicked
+// Hides the open dish list and shows the categories again
+// =========================================
+
 function returnToBinding(){
 
+    // Hide the return arrow, it is not needed on the category screen
     const returnButton = document.getElementById("menuReturnButton");
     returnButton.classList.remove("active");
 
+    // Show the category list again
     const bindingMenuList = document.getElementById("bindingMenuList");
     bindingMenuList.classList.remove("unactive");
 
+    // Hide the dish list that showMenu() saved when it was opened
     this.menuCategory.classList.remove("active");
 }
 
 
+// =========================================
+// MENU: SHOW DISHES
+// Runs when a category is clicked
+// "category" is the HTML ID of the dish list to open, for example "startersList"
+// =========================================
+
 function showMenu(category){
 
+    // Show the return arrow
     const returnButton = document.getElementById("menuReturnButton");
     returnButton.classList.add("active");
 
+    // Hide the category list
     const bindingMenuList = document.getElementById("bindingMenuList");
     bindingMenuList.classList.add("unactive");
 
+    // Show the dishes of the chosen category
     const menuCategory = document.getElementById(category);
     menuCategory.classList.add("active");
 
+    // Remember which list is open, so returnToBinding() can hide it later
     this.menuCategory = menuCategory;
 }
 
 
+// =========================================
+// GALLERY: OPEN
+// Opens the full-screen gallery on the image that was clicked
+// "imageIndex" is the number of that image
+// =========================================
+
 function openGallery(imageIndex) {
 
+    // Remember which image is being shown
     this.imageIndex = imageIndex;
 
+    // Show the full-screen window
     const galleryBoard = document.getElementById("galleryModal");
     galleryBoard.classList.add("active");
 
+    // Show the matching image by giving it the "active" class.
+    // Image 1 is the first one, so the "previous" arrow is hidden too.
     if (imageIndex == 1) {
         const galleryImage = document.getElementById("galleryImage1");
         galleryImage.classList.add("active");
@@ -182,6 +225,8 @@ function openGallery(imageIndex) {
         const galleryImage = document.getElementById("galleryImage4");
         galleryImage.classList.add("active");
     }
+
+    // Any other number: fall back to the first image
     else{
         const galleryImage = document.getElementById("galleryImage1");
         galleryImage.classList.add("active");
@@ -193,11 +238,19 @@ function openGallery(imageIndex) {
     }
 }
 
+// =========================================
+// GALLERY: CLOSE
+// Hides the full-screen gallery and resets it for the next time
+// =========================================
+
 function closeGallery() {
 
+    // Hide the full-screen window
     const galleryBoard = document.getElementById("galleryModal");
     galleryBoard.classList.remove("active");
 
+    // Hide the image that was open.
+    // Images 1 and 8 also bring back the arrow that was hidden for them.
     if (this.imageIndex == 1) {
         const galleryImage = document.getElementById("galleryImage1");
         galleryImage.classList.remove("active");
@@ -245,6 +298,14 @@ function closeGallery() {
 }
 
 
+// =========================================
+// GALLERY: NEXT IMAGE
+// Hides the current image, shows the one after it,
+// and saves the new image number
+// =========================================
+
+// Leaving image 1 brings back the "previous" arrow.
+// Reaching image 8 (the last one) hides the "next" arrow.
 function nextImage(){
     if (this.imageIndex == 1) {
         const galleryImage = document.getElementById("galleryImage1");
@@ -324,6 +385,14 @@ function nextImage(){
 }
 
 
+// =========================================
+// GALLERY: PREVIOUS IMAGE
+// Hides the current image, shows the one before it,
+// and saves the new image number
+// =========================================
+
+// Leaving image 8 brings back the "next" arrow.
+// Reaching image 1 (the first one) hides the "previous" arrow.
 function prevImage(){
     if (this.imageIndex == 8) {
         const galleryImage = document.getElementById("galleryImage8");
@@ -401,4 +470,83 @@ function prevImage(){
 
         this.imageIndex = 6;
     }
+}
+
+
+// =========================================
+// HIGHLIGHT TODAY
+// Marks the current day in the opening-hours list
+// =========================================
+
+function highlightToday() {
+
+    // The rows are ordered Sunday to Saturday, the same as getDay() (0 to 6)
+    // Find all seven rows, then mark the one matching today
+    const days = document.querySelectorAll(".work-hours-description");
+    days[new Date().getDay()].classList.add("is-today");
+
+}
+
+
+// =========================================
+// CLOSE NAVIGATION MENU
+// Closes the dropdown when tapping anywhere else on the page
+// =========================================
+
+function closeMenuOnOutsideClick() {
+
+    const menu = document.getElementById("menuContent");
+
+    document.addEventListener("click", function(event) {
+
+        // closest() checks whether the click was on the button or inside the menu.
+        // If it was on neither of them, close the menu.
+        if (!event.target.closest(".menu-button, .menu-content")) {
+            menu.classList.remove("active");
+        }
+
+    });
+
+}
+
+
+// =========================================
+// GALLERY SWIPE
+// Lets phone visitors swipe between the gallery images
+// =========================================
+
+function enableGallerySwipe() {
+
+    const galleryWindow = document.querySelector(".gallery-window");
+    // Where the finger first touched the screen (null = no swipe in progress)
+    let startX = null;
+
+    galleryWindow.addEventListener("touchstart", function(event) {
+
+        // Ignore pinch-to-zoom, which uses two fingers
+        startX = event.touches.length === 1 ? event.touches[0].clientX : null;
+
+    }, { passive: true });
+
+    galleryWindow.addEventListener("touchend", function(event) {
+
+        // No valid swipe was started, so there is nothing to do
+        if (startX === null) {
+            return;
+        }
+
+        // How far the finger moved: negative = left, positive = right
+        const distance = event.changedTouches[0].clientX - startX;
+        startX = null;
+
+        // Moves under 50 pixels are ignored, so a normal tap does not change the image.
+        // Swipe left for the next image, right for the previous one
+        if (distance < -50 && window.imageIndex < 8) {
+            nextImage();
+        } else if (distance > 50 && window.imageIndex > 1) {
+            prevImage();
+        }
+
+    });
+
 }

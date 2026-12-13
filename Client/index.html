@@ -5,7 +5,9 @@
 <head>
     <!-- Basic page settings -->
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- Colors the phone browser's bar to match the website -->
+    <meta name="theme-color" content="#0e0c0a">
 
     <!-- Website title shown in the browser tab -->
     <title>Restaurant Name</title>
@@ -157,29 +159,17 @@
 
     <div class="menu-board">
 
-        <!-- Menu board background image -->
-        <img
-            src="images/menu-background.jpg"
-            alt="Menu background"
-            class="menu-background"
-        >
-
-        <!-- Content displayed over the image -->
+        <!-- The frame around the board is images/menu-background.jpg, set in style.css -->
         <div class="menu-board-content">
-
-            <div class="return-button-container">
 
             <!-- Return button -->
             <button
                 class="menu-return-button"
                 id="menuReturnButton"
                 onclick="returnToBinding()"
-                
             >
                 <img src="images/return-arrow-transparent.svg" alt="Return">
             </button>
-
-            </div>
 
             <!-- Menu title -->
             <div class="menu-header">
@@ -209,6 +199,12 @@
                 </button>
             </div>
 
+            <!-- Dish lists, one for each category.
+                 All are hidden until showMenu() adds the "active" class.
+                 Each dish is a pair: "dish" is the name with the price inside the span,
+                 and "dish-description" is the text below it. -->
+
+            <!-- Starters -->
              <div class="category-list" id="startersList" >
 
                 <p class="dish" id="dish" >salad<span>...</span></p>
@@ -224,6 +220,7 @@
 
             </div>
 
+            <!-- Main course -->
             <div class="category-list" id="main-courseList" >
 
                 <p class="dish" id="dish" >hamburger<span>...</span></p>
@@ -239,6 +236,7 @@
 
             </div>
 
+            <!-- Sides -->
             <div class="category-list" id="sidesList" >
 
                 <p class="dish" id="dish" >fries<span>...</span></p>
@@ -254,6 +252,7 @@
 
             </div>
 
+            <!-- Desserts -->
             <div class="category-list" id="dessertsList" >
 
                 <p class="dish" id="dish" >chocolate cake<span>...</span></p>
@@ -269,6 +268,7 @@
 
             </div>
 
+            <!-- Drinks -->
             <div class="category-list" id="drinksList" >
 
                 <p class="dish" id="dish" >soda<span>...</span></p>
@@ -301,18 +301,27 @@
 <div class="section-divider"></div>
 
 
+<!-- =========================================
+     GALLERY SECTION
+     Preview images, clicking one opens the full-screen gallery
+     The number in openGallery() is the image to open first
+========================================== -->
+
 <section class="gallery" id="gallery">
+
+    <h2 class="gallery-title">Gallery</h2>
 
     <div class="gallery-board" id="galleryBoard">
 
         <!-- Gallery images -->
          <button class="gallery-image-button" onclick="openGallery(1)">
-            <img src="images/menu-background.jpg" alt="Gallery Image" class="gallery-image">
+            <img src="images/restaurant-bg.jpg" alt="Gallery Image" class="gallery-image">
         </button>
 
+        <!-- Row of small images, the last button is the "see more" plus -->
         <div class="gallery-image-row">
             <button  onclick="openGallery(2)">
-                <img src="images/menu-background.jpg" alt="Gallery Image" class="side-gallery-image">
+                <img src="images/restaurant-bg2.jpg" alt="Gallery Image" class="side-gallery-image">
             </button>
             <button  onclick="openGallery(3)">
                 <img src="images/menu-background.jpg" alt="Gallery Image" class="side-gallery-image">
@@ -327,6 +336,11 @@
 
 </section>
 
+
+<!-- =========================================
+     FOOTER
+     Credit line at the bottom of the website
+========================================== -->
 
 <div class="web-closer">
     <button class="advertising-text">OXY Web Development</button>
@@ -343,17 +357,18 @@
             <img src="images/close-icon.svg" alt="Close" >
         </button>
 
-        <!-- Gallery images -->
-        <img src="images/gallery1.jpg" alt="Restaurant photo" class="gallery-image1" id="galleryImage1">
-        <img src="images/gallery2.jpg" alt="Restaurant photo" class="gallery-image2" id="galleryImage2">
-        <img src="images/gallery3.jpg" alt="Restaurant photo" class="gallery-image3" id="galleryImage3">
-        <img src="images/gallery4.jpg" alt="Restaurant photo" class="gallery-image4" id="galleryImage4">
-        <img src="images/gallery1.jpg" alt="Restaurant photo" class="gallery-image5" id="galleryImage5">
-        <img src="images/gallery2.jpg" alt="Restaurant photo" class="gallery-image6" id="galleryImage6">
-        <img src="images/gallery3.jpg" alt="Restaurant photo" class="gallery-image7" id="galleryImage7">
-        <img src="images/gallery4.jpg" alt="Restaurant photo" class="gallery-image8" id="galleryImage8">
+        <!-- Gallery images (placeholders - replace each src with a real photo) -->
+        <img src="images/restaurant-bg.jpg" alt="Restaurant photo" class="gallery-image1" id="galleryImage1">
+        <img src="images/restaurant-bg2.jpg" alt="Restaurant photo" class="gallery-image2" id="galleryImage2">
+        <img src="images/menu-background.jpg" alt="Restaurant photo" class="gallery-image3" id="galleryImage3">
+        <img src="images/restaurant-bg.jpg" alt="Restaurant photo" class="gallery-image4" id="galleryImage4">
+        <img src="images/restaurant-bg.jpg" alt="Restaurant photo" class="gallery-image5" id="galleryImage5">
+        <img src="images/restaurant-bg2.jpg" alt="Restaurant photo" class="gallery-image6" id="galleryImage6">
+        <img src="images/menu-background.jpg" alt="Restaurant photo" class="gallery-image7" id="galleryImage7">
+        <img src="images/restaurant-bg.jpg" alt="Restaurant photo" class="gallery-image8" id="galleryImage8">
 
 
+        <!-- Previous and next arrows -->
         <div class="gallery-navigation">
             <button class="gallery-prev" onclick="prevImage()" id="prevImage">
                 <img src="images/prev-image-icon.svg" alt="Previous">
